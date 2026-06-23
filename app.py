@@ -45,16 +45,33 @@ st.dataframe(
 g1, g2 = st.columns(2)
 with g1:
     st.subheader("Ventas por producto")
-    fig1 = px.bar(df_filtrado, x="vtas_productos", y="producto",
-                  orientation="h", color="categoria",
-                  color_discrete_sequence=px.colors.qualitative.Set2)
-    fig1.update_layout(yaxis={"categoryorder": "total ascending"}, showlegend=False)
+    fig1 = px.bar(
+        df_filtrado.sort_values("vtas_productos", ascending=True),
+        x="vtas_productos",
+        y="producto",
+        orientation="h",
+        color="categoria",
+        color_discrete_sequence=px.colors.qualitative.Set2,
+        height=600
+    )
+    fig1.update_layout(
+        yaxis={"categoryorder": "total ascending"},
+        showlegend=False,
+        margin=dict(l=150)
+    )
     st.plotly_chart(fig1, use_container_width=True)
 
 with g2:
     st.subheader("Ventas vs Marketing")
-    fig2 = px.scatter(df_filtrado, x="marketing", y="vtas_productos",
-                      text="producto", color="categoria", size="cantidad",
-                      color_discrete_sequence=px.colors.qualitative.Set2)
+    fig2 = px.scatter(
+        df_filtrado,
+        x="marketing",
+        y="vtas_productos",
+        color="categoria",
+        size="cantidad",
+        hover_name="producto",
+        color_discrete_sequence=px.colors.qualitative.Set2,
+        height=600
+    )
     fig2.update_traces(textposition="top center")
     st.plotly_chart(fig2, use_container_width=True)
